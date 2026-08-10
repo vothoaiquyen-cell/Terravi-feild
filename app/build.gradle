@@ -1,0 +1,76 @@
+apply plugin: 'com.android.application'
+
+// Tự động dò xem SDK Chainway/Hopeland đã được thêm vào app/libs/ chưa.
+// Nếu CHƯA có, loại file .java tương ứng khỏi bản build để tránh lỗi biên
+// dịch "cannot find symbol" — nhờ vậy project luôn build ra được 1 file
+// .apk (bản giả lập cho phần chưa có SDK), thay vì báo lỗi và không ra
+// được gì cả. DeviceDetector.java tự dùng reflection để rơi về bản giả lập
+// khi class thật không tồn tại trong bản build.
+def hasChainwaySdk = fileTree(dir: 'libs', include: ['*chainway*.jar', '*chainway*.aar', '*rscja*.jar', '*rscja*.aar']).files.size() > 0
+def hasHopelandSdk = fileTree(dir: 'libs', include: ['*hopeland*.jar', '*hopeland*.aar', '*hl_pdasdk*.aar', '*pdasdk*.jar']).files.size() > 0
+
+android {
+    namespace 'com.terravii.hy820scanner'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.terravii.hy820scanner"
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName "0.1-scaffold"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main {
+            if (!hasChainwaySdk) {
+                java.exclude '**/UhfReaderChainway.java'
+            }
+            if (!hasHopelandSdk) {
+                java.exclude '**/UhfReaderHopeland.java'
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.activity:activity:1.7.2'
+    implementation 'androidx.core:core:1.10.1'
+
+    // ============================================================
+    // SDK CHAINWAY (C72) — để có RFID THẬT trên C72, thêm file SDK vào
+    // app/libs/ (tên file chứa chữ "chainway" hoặc "rscja" để tự nhận ra):
+    // 1. Tải "UHF for Android Studio" tại:
+    //    https://www.chainway.net/Support/Info/10 (mục Sdks)
+    // 2. Copy file .jar/.aar giải nén ra vào app/libs/
+    // Gradle ở trên tự nhận diện file và tự thêm dependency — KHÔNG cần
+    // sửa gì thêm ở đây.
+    // ============================================================
+    if (hasChainwaySdk) {
+        implementation fileTree(dir: 'libs', include: ['*chainway*.jar', '*chainway*.aar', '*rscja*.jar', '*rscja*.aar'])
+    }
+
+    // ============================================================
+    // SDK HOPELAND (HY820) — tương tự, thêm file có tên chứa "hopeland"
+    // vào app/libs/, rồi viết UhfReaderHopeland.java (xem HUONG_DAN.md)
+    // ============================================================
+    if (hasHopelandSdk) {
+        implementation fileTree(dir: 'libs', include: ['*hopeland*.jar', '*hopeland*.aar', '*hl_pdasdk*.aar', '*pdasdk*.jar', 'DeviceAPI*.aar', 'BarcodeAPI*.aar'])
+    }
+}
+

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HY820Scanner" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/cyan_accent</item>
+        <item name="colorPrimaryDark">@color/navy_bg</item>
+        <item name="android:windowBackground">@color/navy_bg</item>
+    </style>
+</resources>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tạo hồ sơ mới (Genesis)"
+            android:textColor="@color/cyan_accent"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/genesisEpcText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="monospace"
+            android:textColor="@color/text_primary" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Mã dự án *" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <EditText android:id="@+id/projectCodeInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/text_primary" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Mã tỉnh * (2 chữ số, theo danh mục 34 tỉnh/thành)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <EditText android:id="@+id/provinceCodeInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/text_primary" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Mã cây trồng * (theo danh mục Bộ NN&amp;MT)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <EditText android:id="@+id/cropCodeInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/text_primary" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Tên cây (tên phổ thông) *" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <EditText android:id="@+id/commonNameInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/text_primary" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Tên khoa học" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <EditText android:id="@+id/scientificNameInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/text_primary" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Chủ sở hữu/chủ quản lý tài sản *" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <EditText android:id="@+id/assetOwnerInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/text_primary" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Người thu thập dữ liệu *" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <EditText android:id="@+id/collectorInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/text_primary" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Ngày trồng (yyyy-mm-dd, có thể để trống)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <EditText android:id="@+id/plantedDateInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/text_primary" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Môi trường dữ liệu" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <Spinner android:id="@+id/environmentSpinner" android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button android:id="@+id/captureGpsButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:text="Lấy vị trí GPS *" />
+        <TextView android:id="@+id/gpsStatusText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:text="Chưa lấy GPS" android:textColor="@color/text_secondary" android:textSize="12sp" />
+
+        <Button android:id="@+id/capturePhotoButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:text="Chụp ảnh stamp *" />
+        <TextView android:id="@+id/photoStatusText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:text="Chưa chụp ảnh" android:textColor="@color/text_secondary" android:textSize="12sp" />
+
+        <Button android:id="@+id/submitGenesisButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="20dp"
+            android:text="Tạo hồ sơ Genesis" />
+
+    </LinearLayout>
+
+</ScrollView>
